@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriSmart | Smart Food Choices</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body class="dark-theme">
+    <!-- Navigation -->
+    <nav class="navbar glass">
+        <div class="nav-brand">
+            <i class="ph ph-leaf brand-icon"></i>
+            <span>NutriSmart</span>
+        </div>
+        <div class="nav-links">
+            <a href="#home" class="nav-link active" data-target="home">Home</a>
+            <a href="#dashboard" class="nav-link" data-target="dashboard">Dashboard</a>
+            <a href="#recommendations" class="nav-link" data-target="recommendations">Smart Meals</a>
+            <a href="#budget" class="nav-link" data-target="budget">Budget Planner</a>
+            <a href="#chat" class="nav-link" data-target="chat">AI Assistant</a>
+            <a href="#about" class="nav-link" data-target="about">About</a>
+        </div>
+        <div class="nav-actions">
+            <button id="nav-auth-btn" class="btn btn-outline" onclick="navigateTo('auth')">Login / Sign Up</button>
+            <div id="nav-profile" class="nav-profile" style="display: none;">
+                <div class="profile-logo">
+                    <i class="ph ph-user"></i>
+                </div>
+                <span id="nav-user-name">User</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main id="app-content">
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 class="gradient-text">Make Better Food Choices, Effortlessly.</h1>
+                    <p>NutriSmart uses AI and your behavior to build healthier eating habits. Perfectly tailored for students, gym enthusiasts, and busy professionals.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="navigateTo('auth')">Get Started</button>
+                        <button class="btn btn-secondary" onclick="navigateTo('about')">Learn More</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="floating-card glass">
+                        <i class="ph ph-heartbeat"></i>
+                        <span>Health Score: 92/100</span>
+                    </div>
+                    <div class="floating-card glass card-2">
+                        <i class="ph ph-bowl-food"></i>
+                        <span>Meal Suggested: Grilled Salmon</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="features-section">
+                <h2>Designed for Your Lifestyle</h2>
+                <div class="cards-grid">
+                    <div class="feature-card glass">
+                        <i class="ph ph-student"></i>
+                        <h3>For Students</h3>
+                        <p>Budget-friendly meal plans and brain-boosting foods to get you through exams.</p>
+                    </div>
+                    <div class="feature-card glass">
+                        <i class="ph ph-barbell"></i>
+                        <h3>For Gym Users</h3>
+                        <p>Macro-tracked, high-protein suggestions to hit your fitness goals.</p>
+                    </div>
+                    <div class="feature-card glass">
+                        <i class="ph ph-briefcase"></i>
+                        <h3>For Professionals</h3>
+                        <p>Quick, healthy recipes and meal prep ideas for busy schedules.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Auth Page -->
+        <section id="auth" class="page">
+            <div class="auth-container">
+                <div class="auth-card glass">
+                    <h2>Welcome to NutriSmart</h2>
+                    <div class="auth-tabs">
+                        <button class="tab active" onclick="switchAuth('login')">Login</button>
+                        <button class="tab" onclick="switchAuth('signup')">Sign Up</button>
+                    </div>
+                    <form id="auth-form" onsubmit="handleAuth(event)">
+                        <div class="input-group" id="name-input-group" style="display: none;">
+                            <i class="ph ph-user"></i>
+                            <input type="text" id="auth-name" placeholder="Full Name">
+                        </div>
+                        <div class="input-group">
+                            <i class="ph ph-envelope"></i>
+                            <input type="email" placeholder="Email Address" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="ph ph-lock"></i>
+                            <input type="password" placeholder="Password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Continue</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Page -->
+        <section id="dashboard" class="page">
+            <div class="dashboard-header">
+                <h2>Welcome back, <span id="dashboard-user-name">Alex</span>!</h2>
+                <p>Here's your daily summary.</p>
+            </div>
+            <div class="dashboard-grid">
+                <!-- Calorie Tracker -->
+                <div class="dash-card glass">
+                    <h3><i class="ph ph-fire"></i> Calories Today</h3>
+                    <div class="circular-progress">
+                        <div class="inner">
+                            <span class="value">1,850</span>
+                            <span class="label">/ 2400 kcal</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Health Score -->
+                <div class="dash-card glass">
+                    <h3><i class="ph ph-heart-straight"></i> Health Score</h3>
+                    <div class="score-display">
+                        <span class="score gradient-text">88</span>
+                        <span class="out-of">/ 100</span>
+                    </div>
+                    <p class="score-subtitle">You're doing great! Keep it up.</p>
+                </div>
+
+                <!-- Water Tracker -->
+                <div class="dash-card glass">
+                    <h3><i class="ph ph-drop"></i> Water Tracker</h3>
+                    <div class="water-tracker">
+                        <div class="glasses" id="water-glasses">
+                            <!-- JS populated -->
+                        </div>
+                        <p><span id="water-count">4</span> / 8 Glasses</p>
+                        <button class="btn btn-outline" onclick="addWater()">+ Add Glass</button>
+                    </div>
+                </div>
+
+                <!-- Today's Meals -->
+                <div class="dash-card glass span-2">
+                    <h3><i class="ph ph-fork-knife"></i> Today's Suggested Meals</h3>
+                    <div class="meal-list" id="dashboard-meals">
+                        <!-- JS populated -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recommendations Page -->
+        <section id="recommendations" class="page">
+            <div class="page-header">
+                <h2>Smart Meal Recommendations</h2>
+                <p>AI-generated meals based on your preferences and health goals.</p>
+            </div>
+            <div class="recommendations-grid" id="reco-grid">
+                <!-- JS populated -->
+            </div>
+        </section>
+
+        <!-- Budget Planner -->
+        <section id="budget" class="page">
+            <div class="page-header">
+                <h2>Budget Planner</h2>
+                <p>Track your weekly grocery and meal expenses.</p>
+            </div>
+            <div class="budget-container glass">
+                <div class="budget-summary">
+                    <div class="budget-stat">
+                        <span>Weekly Budget</span>
+                        <h3>$150.00</h3>
+                    </div>
+                    <div class="budget-stat">
+                        <span>Spent</span>
+                        <h3 class="spent">$85.50</h3>
+                    </div>
+                    <div class="budget-stat">
+                        <span>Remaining</span>
+                        <h3 class="remaining gradient-text">$64.50</h3>
+                    </div>
+                </div>
+                <div class="budget-progress-bar">
+                    <div class="fill" style="width: 57%"></div>
+                </div>
+                <div class="expenses-list">
+                    <h3>Recent Expenses</h3>
+                    <ul id="expense-list">
+                        <!-- JS populated -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chatbot Page -->
+        <section id="chat" class="page">
+            <div class="chat-container glass">
+                <div class="chat-header">
+                    <i class="ph ph-robot"></i>
+                    <div>
+                        <h3>NutriAI Assistant</h3>
+                        <p>Ask me anything about food, nutrition, or your plan!</p>
+                    </div>
+                </div>
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message ai">
+                        <div class="bubble">Hello! I'm NutriAI. How can I help you eat healthier today?</div>
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="chat-input-field" placeholder="Type your message...">
+                    <button class="btn btn-primary" onclick="sendMessage()"><i class="ph ph-paper-plane-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Page -->
+        <section id="about" class="page">
+            <div class="about-container glass">
+                <h2>About NutriSmart</h2>
+                <p>NutriSmart is a smart solution designed to help individuals make better food choices and build healthier eating habits. By leveraging available data, user behavior, and contextual inputs, we provide personalized recommendations to fit your lifestyle.</p>
+                <div class="about-stats">
+                    <div class="stat">
+                        <h4>10k+</h4>
+                        <span>Active Users</span>
+                    </div>
+                    <div class="stat">
+                        <h4>50k+</h4>
+                        <span>Meals Recommended</span>
+                    </div>
+                    <div class="stat">
+                        <h4>99%</h4>
+                        <span>Satisfaction</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
